@@ -10,7 +10,7 @@ return {
 			-- auto format on save file
 			-- from : https://www.reddit.com/r/neovim/comments/y9qv1w/commen/it6vkfp/
 			on_attach = function(client, bufnr)
-				if client.supports_method("textDocument/formatting") then
+				if client:supports_method("textDocument/formatting") then
 					vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
 					vim.api.nvim_create_autocmd("BufWritePre", {
 						group = augroup,
@@ -31,6 +31,5 @@ return {
 				null_ls.builtins.diagnostics.golangci_lint,
 			},
 		})
-
 	end,
 }

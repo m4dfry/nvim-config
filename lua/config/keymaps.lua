@@ -55,6 +55,7 @@ keymap.set("n", "<leader>fh", ":Telescope help_tags<CR>", opts_wdescr("Telescope
 keymap.set("n", "<leader>ff", ":Telescope find_files<CR>", opts_wdescr("Telescope find files"))
 keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", opts_wdescr("Telescope find w/ live grep"))
 keymap.set("n", "<leader>fb", ":Telescope buffers<CR>", opts_wdescr("Telescope show buffers"))
+keymap.set("n", "<leader>ft", ":Telescope treesitter<CR>", opts_wdescr("Telescope find treesitter"))
 
 -- DAP
 keymap.set("n", "<F6>", function()
