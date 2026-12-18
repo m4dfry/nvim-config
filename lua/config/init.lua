@@ -1,48 +1,17 @@
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-
-if not vim.loop.fs_stat(lazypath) then
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"https://github.com/folke/lazy.nvim.git",
-		"--branch=stable", -- latest stable release
-		lazypath,
-	})
-end
-
-vim.opt.rtp:prepend(lazypath)
-
 require("config.globals")
 require("config.options")
 require("config.keymaps")
 require("config.functions")
 require("config.diagnostic")
 
-local opts = {
-	defaults = {
-		lazy = true,
-	},
-	install = {
-		colorscheme = { "terafox" },
-	},
-	performance = {
-		rtp = {
-			disabled_plugins = {
-				"gzip",
-				"matchit",
-				-- "matchparen",
-				"netrwPlugin",
-				"tarPlugin",
-				"tohtml",
-				"tutor",
-				"zipPlugin",
-			},
-		},
-	},
-	change_detection = {
-		notify = true,
-	},
-}
+-- Built-in runtime plugins that are not used (previously lazy.nvim's performance.rtp.disabled_plugins)
+vim.g.loaded_gzip = 1
+vim.g.loaded_matchit = 1
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_tarPlugin = 1
+vim.g.loaded_tutor_mode_plugin = 1
 
-require("lazy").setup("plugins", opts)
+-- Install/load plugins with the built-in vim.pack, then configure them
+require("config.pack")
+require("plugins")

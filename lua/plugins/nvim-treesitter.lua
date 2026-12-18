@@ -16,6 +16,7 @@ local config = function()
 			"go",
 			"lua",
 			"python",
+			"java",
 			"html",
 			"css",
 			"bash",
@@ -32,8 +33,4 @@ local config = function()
 	})
 end
 
-return {
-	"nvim-treesitter/nvim-treesitter",
-	lazy = false,
-	config = config,
-}
+config()

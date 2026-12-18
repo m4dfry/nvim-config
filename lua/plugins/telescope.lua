@@ -16,6 +16,9 @@ local config = function()
 				"mvnw",
 				"mvnw.cmd",
 			},
+			path_display = {
+				"shorten",
+			},
 		},
 		pickers = {
 			find_files = {
@@ -40,9 +43,4 @@ local config = function()
 	require("telescope").load_extension("fzf")
 end
 
-return {
-	"nvim-telescope/telescope.nvim",
-	lazy = false,
-	dependencies = { "nvim-lua/plenary.nvim" },
-	config = config,
-}
+config()

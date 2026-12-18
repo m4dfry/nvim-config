@@ -1,15 +1,4 @@
-return {
-	"neovim/nvim-lspconfig",
-	lazy = false,
-	dependencies = {
-		"windwp/nvim-autopairs",
-		"williamboman/mason.nvim",
-		"williamboman/mason-lspconfig.nvim",
-	},
-
-	config = function()
-		vim.lsp.enable("pyright")
-		vim.lsp.enable("gopls")
-		vim.lsp.enable("jdtls")
-	end,
-}
+-- nvim-lspconfig only provides server defaults; servers are enabled with the native API
+vim.lsp.enable("pyright")
+vim.lsp.enable("gopls")
+-- jdtls is configured and enabled in plugins/nvim-java.lua (after require("java").setup())
